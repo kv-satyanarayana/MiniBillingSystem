@@ -1,0 +1,8 @@
+# Java compilation files ni Git track cheyyakudadhu
+*.class
+
+# IDE temporary files
+.vscode/
+
+# MySQL Connector JAR dependency
+lib/*.jar
