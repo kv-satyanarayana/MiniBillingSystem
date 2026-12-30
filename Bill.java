@@ -1,23 +1,22 @@
-
 import java.util.ArrayList;
 
 public class Bill {
 
-    private String billId;
+    // MySQL generate chesina numeric bill ID store chestham.
+    private int billId;
     private Customer customer;
     private ArrayList<BillItem> items;
 
-    // Bill create chesinappudu bill details initialize chestham.
-    public Bill(String billId, Customer customer) {
+    // Database nunchi vachina bill ID and customer details initialize chestham.
+    public Bill(int billId, Customer customer) {
 
         this.billId = billId;
         this.customer = customer;
-
-        // Ee bill lo products store cheyyadaniki empty list.
         this.items = new ArrayList<>();
     }
 
-    public String getBillId() {
+    // Bill ID return chesthundi.
+    public int getBillId() {
         return billId;
     }
 

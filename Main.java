@@ -199,9 +199,14 @@ public class Main {
         // At least one product add ayyaka actual Bill object create chesthunnam.
         Bill bill = billingService.createBill(customer);
 
-        // Temporary items anni newly created bill ki add chesthunnam.
+        // Temporary items ante eppudu dhaka arraylist lo store chesina products ni actual Bill object ki add chesthunnam.
         for (BillItem item : items) {
-            bill.addItem(item);
+
+            billingService.addItemToBill(
+                bill,
+                item.getProduct(),
+                item.getQuantity()
+            );
         }
 
         System.out.println("\nBill Created Successfully!");
@@ -226,8 +231,7 @@ public class Main {
         }
 
         // Customer email use chesi bills retrieve chesthunnam.
-        ArrayList<Bill> customerBills =
-            billingService.getCustomerBills(email);
+        ArrayList<Bill> customerBills =billingService.getCustomerBills(email);
 
         if (customerBills.isEmpty()) {
 
@@ -239,8 +243,7 @@ public class Main {
 
         for (Bill bill : customerBills) {
 
-            double total =
-                billingService.calculateTotal(bill.getItems());
+            double total =billingService.calculateTotal(bill.getItems());
 
             System.out.println(
                 bill.getBillId() + " - Rs." + total
@@ -248,8 +251,7 @@ public class Main {
         }
 
         System.out.print("\nEnter Bill ID to view details: ");
-        String billId = sc.nextLine();
-
+        int billId = Integer.parseInt(sc.nextLine());
         // Enter chesina Bill ID ni find chesthunnam.
         Bill selectedBill = billingService.findBill(billId);
 
@@ -303,7 +305,7 @@ public class Main {
 
         // User nunchi Bill ID input teesukuntunnam.
         System.out.print("\nEnter Bill ID: ");
-        String billId = sc.nextLine();
+        int billId = Integer.parseInt(sc.nextLine());
 
         // Selected bill ni retrieve chesthunnam.
         Bill selectedBill = billingService.findBill(billId);

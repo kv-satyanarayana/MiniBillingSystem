@@ -4,24 +4,22 @@ import java.time.format.DateTimeFormatter;
 
 public class Invoice {
 
-    private String invoiceId;
     private Bill bill;
     private LocalDateTime invoiceDate;
 
-    // Constructor
-    public Invoice(String invoiceId, Bill bill) {
+    // Invoice ID database nunchi generate ayye numeric value kabatti int use chesthunnam.
+    private int invoiceId;
 
-        // Invoice ki unique ID assign chesthunnam.
+    // Invoice create chesinappudu database generated ID and Bill object receive chestham.
+    public Invoice(int invoiceId, Bill bill) {
+
         this.invoiceId = invoiceId;
-
-        // Ee invoice ye bill nunchi generate ayyindo store chesthunnam.
         this.bill = bill;
-
-        // Invoice create ayina current date and time store chesthunnam.
         this.invoiceDate = LocalDateTime.now();
     }
 
-    public String getInvoiceId() {
+    // Database generated invoice ID return chesthundi.
+    public int getInvoiceId() {
         return invoiceId;
     }
 

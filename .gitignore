@@ -6,3 +6,5 @@
 
 # MySQL Connector JAR dependency
 lib/*.jar
+
+.env
